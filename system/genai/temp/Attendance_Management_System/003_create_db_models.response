@@ -1,0 +1,177 @@
+{
+    "models": [
+        {
+            "classname": "UserType",
+            "code": "class UserType(Base):\n    __tablename__ = 'user_type'\n\n    Id = Column(Integer, primary_key=True)\n    Name = Column(String)",
+            "description": "Stores different user types such as Admin, Teacher, Student, etc.",
+            "name": "UserType"
+        },
+        {
+            "classname": "User",
+            "code": "class User(Base):\n    __tablename__ = 'user'\n\n    Id = Column(Integer, primary_key=True)\n    Username = Column(String)\n    Password = Column(String)\n    Email = Column(String)\n    UserTypeId = Column(Integer, ForeignKey('user_type.Id'))\n\n    # user_type = relationship('UserType')",
+            "description": "Stores user data including credentials and type association.",
+            "name": "User"
+        },
+        {
+            "classname": "Class",
+            "code": "class Class(Base):\n    __tablename__ = 'class'\n\n    Id = Column(Integer, primary_key=True)\n    Name = Column(String)\n    Code = Column(String)",
+            "description": "Stores information about classes or departments.",
+            "name": "Class"
+        },
+        {
+            "classname": "Section",
+            "code": "class Section(Base):\n    __tablename__ = 'section'\n\n    Id = Column(Integer, primary_key=True)\n    Name = Column(String)\n    ClassId = Column(Integer, ForeignKey('class.Id'))\n\n    # class_rel = relationship('Class')",
+            "description": "Represents sections within a class.",
+            "name": "Section"
+        },
+        {
+            "classname": "AttendanceRecord",
+            "code": "class AttendanceRecord(Base):\n    __tablename__ = 'attendance_record'\n\n    Id = Column(Integer, primary_key=True)\n    Date = Column(Date)\n    UserId = Column(Integer, ForeignKey('user.Id'))\n    SectionId = Column(Integer, ForeignKey('section.Id'))\n    Status = Column(String)  # Present, Absent, etc.\n\n    # user = relationship('User')\n    # section = relationship('Section')",
+            "description": "Records attendance for users on given dates and sections.",
+            "name": "AttendanceRecord"
+        },
+        {
+            "classname": "LeaveRequest",
+            "code": "class LeaveRequest(Base):\n    __tablename__ = 'leave_request'\n\n    Id = Column(Integer, primary_key=True)\n    UserId = Column(Integer, ForeignKey('user.Id'))\n    StartDate = Column(Date)\n    EndDate = Column(Date)\n    Type = Column(String)  # Sick, Personal, etc.\n    Status = Column(String)  # Pending, Approved, etc.\n\n    # user = relationship('User')",
+            "description": "Manages leave requests from users.",
+            "name": "LeaveRequest"
+        },
+        {
+            "classname": "CorrectionRequest",
+            "code": "class CorrectionRequest(Base):\n    __tablename__ = 'correction_request'\n\n    Id = Column(Integer, primary_key=True)\n    AttendanceRecordId = Column(Integer, ForeignKey('attendance_record.Id'))\n    RequestedStatus = Column(String)\n    Justification = Column(String)\n    Status = Column(String)  # Pending, Approved, etc.\n\n    # attendance_record = relationship('AttendanceRecord')",
+            "description": "Manages requests for corrections to attendance records.",
+            "name": "CorrectionRequest"
+        },
+        {
+            "classname": "Notification",
+            "code": "class Notification(Base):\n    __tablename__ = 'notification'\n\n    Id = Column(Integer, primary_key=True)\n    UserId = Column(Integer, ForeignKey('user.Id'))\n    Message = Column(String)\n    Date = Column(Date)\n    Status = Column(String)  # Sent, Read, etc.\n\n    # user = relationship('User')",
+            "description": "Stores notifications to be sent to users.",
+            "name": "Notification"
+        },
+        {
+            "classname": "Report",
+            "code": "class Report(Base):\n    __tablename__ = 'report'\n\n    Id = Column(Integer, primary_key=True)\n    Title = Column(String)\n    GeneratedDate = Column(Date)\n    Type = Column(String)  # Daily, Weekly, etc.\n    Content = Column(String)",
+            "description": "Stores generated reports for attendance.",
+            "name": "Report"
+        },
+        {
+            "classname": "Policy",
+            "code": "class Policy(Base):\n    __tablename__ = 'policy'\n\n    Id = Column(Integer, primary_key=True)\n    Name = Column(String)\n    Description = Column(String)",
+            "description": "Defines various policies related to attendance and corrections.",
+            "name": "Policy"
+        },
+        {
+            "classname": "Role",
+            "code": "class Role(Base):\n    __tablename__ = 'role'\n\n    Id = Column(Integer, primary_key=True)\n    Name = Column(String)\n\n    # user_roles = relationship('UserRole', back_populates='role')",
+            "description": "Defines roles like Admin, Teacher, Student, etc.",
+            "name": "Role"
+        },
+        {
+            "classname": "UserRole",
+            "code": "class UserRole(Base):\n    __tablename__ = 'user_role'\n\n    Id = Column(Integer, primary_key=True)\n    UserId = Column(Integer, ForeignKey('user.Id'))\n    RoleId = Column(Integer, ForeignKey('role.Id'))\n\n    # user = relationship('User')\n    # role = relationship('Role', back_populates='user_roles')",
+            "description": "Relation between users and their roles.",
+            "name": "UserRole"
+        }
+    ],
+    "rules": [
+        {
+            "name": "AttendanceCountRule",
+            "description": "Calculate missing, late, excused counts",
+            "use_case": "General",
+            "entity": "AttendanceRecord",
+            "code": "Rule.count(derive=AttendanceRecord.missing_count, as_count_of=AttendanceRecord, where=lambda row: row.Status == 'Absent')"
+        },
+        {
+            "name": "LeaveApprovalConstraint",
+            "description": "Enforce leave request must be approved by admin or supervisor",
+            "use_case": "General",
+            "entity": "LeaveRequest",
+            "code": "Rule.constraint(validate=LeaveRequest, as_condition=lambda row: row.Status in ['Approved', 'Rejected'], error_msg=\"Leave request must be processed by admin\")"
+        },
+        {
+            "name": "UserTypeRolesConstraint",
+            "description": "Limit number of roles per user type",
+            "use_case": "General",
+            "entity": "User",
+            "code": "Rule.count(derive=User.role_count, as_count_of=UserRole)\nRule.constraint(validate=User, as_condition=lambda row: row.role_count <= 3, error_msg=\"User exceeds role limit\")"
+        }
+    ],
+    "graphics": [],
+    "test_data": "Test data created for Attendance Management System",
+    "test_data_rows": [
+        {
+            "test_data_row_variable": "user_type_admin",
+            "code": "user_type_admin = UserType(Name=\"Admin\")"
+        },
+        {
+            "test_data_row_variable": "user_type_teacher",
+            "code": "user_type_teacher = UserType(Name=\"Teacher\")"
+        },
+        {
+            "test_data_row_variable": "user_type_student",
+            "code": "user_type_student = UserType(Name=\"Student\")"
+        },
+        {
+            "test_data_row_variable": "user_type_employee",
+            "code": "user_type_employee = UserType(Name=\"Employee\")"
+        },
+        {
+            "test_data_row_variable": "user_1",
+            "code": "user_1 = User(Username=\"admin1\", Password=\"pass123\", Email=\"admin1@example.com\", UserTypeId=1)"
+        },
+        {
+            "test_data_row_variable": "user_2",
+            "code": "user_2 = User(Username=\"teacher1\", Password=\"pass123\", Email=\"teacher1@example.com\", UserTypeId=2)"
+        },
+        {
+            "test_data_row_variable": "user_3",
+            "code": "user_3 = User(Username=\"student1\", Password=\"pass123\", Email=\"student1@example.com\", UserTypeId=3)"
+        },
+        {
+            "test_data_row_variable": "user_4",
+            "code": "user_4 = User(Username=\"student2\", Password=\"pass123\", Email=\"student2@example.com\", UserTypeId=3)"
+        },
+        {
+            "test_data_row_variable": "class_1",
+            "code": "class_1 = Class(Name=\"Math\", Code=\"MATH101\")"
+        },
+        {
+            "test_data_row_variable": "class_2",
+            "code": "class_2 = Class(Name=\"Science\", Code=\"SCI102\")"
+        },
+        {
+            "test_data_row_variable": "section_1",
+            "code": "section_1 = Section(Name=\"A\", ClassId=1)"
+        },
+        {
+            "test_data_row_variable": "section_2",
+            "code": "section_2 = Section(Name=\"B\", ClassId=1)"
+        },
+        {
+            "test_data_row_variable": "attendance_record_1",
+            "code": "attendance_record_1 = AttendanceRecord(Date=date(2023, 10, 10), UserId=3, SectionId=1, Status=\"Present\")"
+        },
+        {
+            "test_data_row_variable": "attendance_record_2",
+            "code": "attendance_record_2 = AttendanceRecord(Date=date(2023, 10, 11), UserId=4, SectionId=2, Status=\"Absent\")"
+        },
+        {
+            "test_data_row_variable": "attendance_record_3",
+            "code": "attendance_record_3 = AttendanceRecord(Date=date(2023, 10, 10), UserId=3, SectionId=1, Status=\"Late\")"
+        },
+        {
+            "test_data_row_variable": "attendance_record_4",
+            "code": "attendance_record_4 = AttendanceRecord(Date=date(2023, 10, 11), UserId=3, SectionId=2, Status=\"Excused\")"
+        },
+        {
+            "test_data_row_variable": "leave_request_1",
+            "code": "leave_request_1 = LeaveRequest(UserId=3, StartDate=date(2023, 10, 5), EndDate=date(2023, 10, 6), Type=\"Sick\", Status=\"Pending\")"
+        },
+        {
+            "test_data_row_variable": "leave_request_2",
+            "code": "leave_request_2 = LeaveRequest(UserId=3, StartDate=date(2023, 10, 12), EndDate=date(2023, 10, 13), Type=\"Personal\", Status=\"Approved\")"
+        }
+    ],
+    "test_data_sqlite": "",
+    "name": "Attendance_Management_System"
+}

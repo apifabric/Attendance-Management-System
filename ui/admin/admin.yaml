@@ -1,0 +1,302 @@
+about:
+  date: October 08, 2025 16:24:41
+  recent_changes: works with modified safrs-react-admin
+  version: 0.0.0
+api_root: '{http_type}://{swagger_host}:{port}/{api}'
+authentication: '{system-default}'
+info:
+  number_relationships: 9
+  number_tables: 12
+info_toggle_checked: true
+resources:
+  AttendanceRecord:
+    attributes:
+    - label: ' Id*'
+      name: Id
+      search: true
+      sort: true
+    - name: SectionId
+    - name: UserId
+    - name: Date
+      type: DATE
+    - name: Status
+    description: Records attendance for users on given dates and sections.
+    info_list: Records attendance for users on given dates and sections.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - AttendanceRecordId
+      name: CorrectionRequestList
+      resource: CorrectionRequest
+    - direction: toone
+      fks:
+      - SectionId
+      name: Section
+      resource: Section
+    - direction: toone
+      fks:
+      - UserId
+      name: User
+      resource: User
+    type: AttendanceRecord
+    user_key: Id
+  Class:
+    attributes:
+    - label: ' Name*'
+      name: Name
+      search: true
+      sort: true
+    - name: Code
+    - name: Id
+    description: Stores information about classes or departments.
+    info_list: Stores information about classes or departments.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - ClassId
+      name: SectionList
+      resource: Section
+    type: Class
+    user_key: Name
+  CorrectionRequest:
+    attributes:
+    - label: ' Id*'
+      name: Id
+      search: true
+      sort: true
+    - name: AttendanceRecordId
+    - name: RequestedStatus
+    - name: Justification
+    - name: Status
+    description: Manages requests for corrections to attendance records.
+    info_list: Manages requests for corrections to attendance records.
+    tab_groups:
+    - direction: toone
+      fks:
+      - AttendanceRecordId
+      name: AttendanceRecord
+      resource: AttendanceRecord
+    type: CorrectionRequest
+    user_key: Id
+  LeaveRequest:
+    attributes:
+    - label: ' Id*'
+      name: Id
+      search: true
+      sort: true
+    - name: UserId
+    - name: StartDate
+      type: DATE
+    - name: EndDate
+      type: DATE
+    - name: Type
+    - name: Status
+    description: Manages leave requests from users.
+    info_list: Manages leave requests from users.
+    tab_groups:
+    - direction: toone
+      fks:
+      - UserId
+      name: User
+      resource: User
+    type: LeaveRequest
+    user_key: Id
+  Notification:
+    attributes:
+    - label: ' Id*'
+      name: Id
+      search: true
+      sort: true
+    - name: UserId
+    - name: Message
+    - name: Date
+      type: DATE
+    - name: Status
+    description: Stores notifications to be sent to users.
+    info_list: Stores notifications to be sent to users.
+    tab_groups:
+    - direction: toone
+      fks:
+      - UserId
+      name: User
+      resource: User
+    type: Notification
+    user_key: Id
+  Policy:
+    attributes:
+    - label: ' Name*'
+      name: Name
+      search: true
+      sort: true
+    - name: Description
+    - name: Id
+    description: Defines various policies related to attendance and corrections.
+    info_list: Defines various policies related to attendance and corrections.
+    type: Policy
+    user_key: Name
+  Report:
+    attributes:
+    - label: ' Id*'
+      name: Id
+      search: true
+      sort: true
+    - name: Title
+    - name: GeneratedDate
+      type: DATE
+    - name: Type
+    - name: Content
+    description: Stores generated reports for attendance.
+    info_list: Stores generated reports for attendance.
+    type: Report
+    user_key: Id
+  Role:
+    attributes:
+    - label: ' Name*'
+      name: Name
+      search: true
+      sort: true
+    - name: Id
+    description: Defines roles like Admin, Teacher, Student, etc.
+    info_list: Defines roles like Admin, Teacher, Student, etc.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - RoleId
+      name: UserRoleList
+      resource: UserRole
+    type: Role
+    user_key: Name
+  Section:
+    attributes:
+    - label: ' Name*'
+      name: Name
+      search: true
+      sort: true
+    - name: ClassId
+    - name: Id
+    description: Represents sections within a class.
+    info_list: Represents sections within a class.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - SectionId
+      name: AttendanceRecordList
+      resource: AttendanceRecord
+    - direction: toone
+      fks:
+      - ClassId
+      name: Class
+      resource: Class
+    type: Section
+    user_key: Name
+  User:
+    attributes:
+    - label: ' Username*'
+      name: Username
+      search: true
+      sort: true
+    - name: UserTypeId
+    - name: Email
+    - name: Id
+    - name: Password
+    description: Stores user data including credentials and type association.
+    info_list: Stores user data including credentials and type association.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - UserId
+      name: AttendanceRecordList
+      resource: AttendanceRecord
+    - direction: tomany
+      fks:
+      - UserId
+      name: LeaveRequestList
+      resource: LeaveRequest
+    - direction: tomany
+      fks:
+      - UserId
+      name: NotificationList
+      resource: Notification
+    - direction: tomany
+      fks:
+      - UserId
+      name: UserRoleList
+      resource: UserRole
+    - direction: toone
+      fks:
+      - UserTypeId
+      name: UserType
+      resource: UserType
+    type: User
+    user_key: Username
+  UserRole:
+    attributes:
+    - label: ' Id*'
+      name: Id
+      search: true
+      sort: true
+    - name: RoleId
+    - name: UserId
+    description: Relation between users and their roles.
+    info_list: Relation between users and their roles.
+    tab_groups:
+    - direction: toone
+      fks:
+      - RoleId
+      name: Role
+      resource: Role
+    - direction: toone
+      fks:
+      - UserId
+      name: User
+      resource: User
+    type: UserRole
+    user_key: Id
+  UserType:
+    attributes:
+    - label: ' Name*'
+      name: Name
+      search: true
+      sort: true
+    - name: Id
+    description: Stores different user types such as Admin, Teacher, Student, etc.
+    info_list: Stores different user types such as Admin, Teacher, Student, etc.
+    tab_groups:
+    - direction: tomany
+      fks:
+      - UserTypeId
+      name: UserList
+      resource: User
+    type: UserType
+    user_key: Name
+settings:
+  HomeJS: /admin-app/home.js
+  max_list_columns: 8
+  style_guide:
+    applicationLocales:
+    - en
+    - es
+    currency_symbol: $
+    currency_symbol_position: left
+    date_format: LL
+    decimal_max: '1000000000'
+    decimal_min: '2'
+    decimal_separator: .
+    detail_mode: tab
+    edit_on_mode: dblclick
+    exclude_listpicker: false
+    include_translation: 'false'
+    keycloak_client_id: alsclient
+    keycloak_realm: kcals
+    keycloak_url: http://localhost:8080
+    locale: en
+    max_decimal_digits: '4'
+    min_decimal_digits: '2'
+    new_mode: dialog
+    pick_style: list
+    row_height: small,
+    serviceType: JSONAPI
+    startSessionPath: /auth/login
+    style: light
+    thousand_separator: ','
+    use_keycloak: 'false'

@@ -1,0 +1,116 @@
+// Copy this text, paste to https://dbdiagram.io/d
+// Or, https://databasediagram.com/app
+// Or, view in VSCode with extension: "DBML Live Preview"
+
+Project DBML {
+  Note: '''
+AttendanceRecord: Records attendance for users on given dates and sections.
+Section: Represents sections within a class.
+User: Stores user data including credentials and type association.
+Class: Stores information about classes or departments.
+CorrectionRequest: Manages requests for corrections to attendance records.
+LeaveRequest: Manages leave requests from users.
+Notification: Stores notifications to be sent to users.
+Policy: Defines various policies related to attendance and corrections.
+Report: Stores generated reports for attendance.
+Role: Defines roles like Admin, Teacher, Student, etc.
+UserType: Stores different user types such as Admin, Teacher, Student, etc.
+UserRole: Relation between users and their roles.
+'''
+}
+
+Table AttendanceRecord {
+    Id INTEGER [primary key]
+    Date DATE 
+    UserId INTEGER 
+    SectionId INTEGER 
+    Status VARCHAR 
+    }
+
+Table Section {
+    Id INTEGER [primary key]
+    Name VARCHAR 
+    ClassId INTEGER 
+    }
+
+Table User {
+    Id INTEGER [primary key]
+    Username VARCHAR 
+    Password VARCHAR 
+    Email VARCHAR 
+    UserTypeId INTEGER 
+    }
+
+Table Class {
+    Id INTEGER [primary key]
+    Name VARCHAR 
+    Code VARCHAR 
+    }
+
+Table CorrectionRequest {
+    Id INTEGER [primary key]
+    AttendanceRecordId INTEGER 
+    RequestedStatus VARCHAR 
+    Justification VARCHAR 
+    Status VARCHAR 
+    }
+
+Table LeaveRequest {
+    Id INTEGER [primary key]
+    UserId INTEGER 
+    StartDate DATE 
+    EndDate DATE 
+    Type VARCHAR 
+    Status VARCHAR 
+    }
+
+Table Notification {
+    Id INTEGER [primary key]
+    UserId INTEGER 
+    Message VARCHAR 
+    Date DATE 
+    Status VARCHAR 
+    }
+
+Table Policy {
+    Id INTEGER [primary key]
+    Name VARCHAR 
+    Description VARCHAR 
+    }
+
+Table Report {
+    Id INTEGER [primary key]
+    Title VARCHAR 
+    GeneratedDate DATE 
+    Type VARCHAR 
+    Content VARCHAR 
+    }
+
+Table Role {
+    Id INTEGER [primary key]
+    Name VARCHAR 
+    }
+
+Table UserType {
+    Id INTEGER [primary key]
+    Name VARCHAR 
+    }
+
+Table UserRole {
+    Id INTEGER [primary key]
+    UserId INTEGER 
+    RoleId INTEGER 
+    }
+
+
+
+// Relationships
+    Ref: AttendanceRecord.(SectionId) < Section.(Id)
+    Ref: AttendanceRecord.(UserId) < User.(Id)
+    Ref: Section.(ClassId) < Class.(Id)
+    Ref: User.(UserTypeId) < UserType.(Id)
+    Ref: CorrectionRequest.(AttendanceRecordId) < AttendanceRecord.(Id)
+    Ref: LeaveRequest.(UserId) < User.(Id)
+    Ref: Notification.(UserId) < User.(Id)
+    Ref: UserRole.(RoleId) < Role.(Id)
+    Ref: UserRole.(UserId) < User.(Id)

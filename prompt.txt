@@ -1,0 +1,119 @@
+I want to build an Attendance Management System (for e.g. schools, colleges, or company) with the following features, requirements, and constraints. Please generate (or assist me with) the architecture, database schema, APIs, UI flows, and code snippets (frontend + backend).
+
+1. User Types & Roles
+
+Admin / Super-Admin: can add/modify/delete users, manage classes/departments, view reports, set policies
+
+Teacher / Supervisor: can mark attendance, view attendance of their classes, edit corrections (with justification)
+
+Student / Employee: can view own attendance, request corrections, see attendance history, get notifications
+
+2. Core Features
+
+Mark Attendance: by date, class/section, subjects, shift; options: Present / Absent / Late / Excused / Half-day
+
+Bulk Upload / Import: upload attendance via Excel / CSV
+
+Auto Attendance (optional): via QR code scanning, RFID, or geolocation (for mobiles)
+
+Attendance Correction Requests: a workflow for users to request corrections, with approval/rejection by teacher/admin
+
+Leave / Absence Management: integrate leave requests (sick leave, personal leave), which when approved mark the days differently
+
+Notifications & Alerts: email/SMS/push for low attendance, missing marks, approval updates, reminders
+
+Reports & Analytics: generate summary reports: daily, weekly, monthly; show attendance % per student, class, department; identify defaulters
+
+Dashboard: for admins / teachers / students with key stats (e.g. attendance rate, recent absence)
+
+User Management: registrations, login, role assignment, password recovery
+
+Access Control & Security: role-based access, input validation, audit logs
+
+3. Non-Functional Requirements
+
+Scalability: system should support large number of users (thousands)
+
+Performance: attendance operations should be real-time / low latency
+
+Responsiveness: UI should work on web and mobile/responsive layout
+
+Reliability & Fault Tolerance
+
+Security: encrypted communication (HTTPS), secure storage of sensitive data
+
+Localization / Multi-language (if needed)
+
+4. Technology Stack (optional / suggest)
+
+Backend: Node.js + Express, or Django / Flask (Python), or Java / Spring Boot
+
+Frontend: React / Vue / Angular, mobile: React Native or Flutter
+
+Database: PostgreSQL / MySQL (relational) or MongoDB
+
+Authentication: JWT / OAuth
+
+Notification: Email server / SMS gateway / Push notifications
+
+5. Database Schema
+Provide entity definitions (tables), with fields, types, relationships. For example: Users, Roles, Classes, Sections, AttendanceRecords, LeaveRequests, CorrectionRequests, Notifications, etc.
+
+6. API Endpoints
+Define RESTful API endpoints (HTTP method, URL, request body, response) for core operations like:
+
+POST /attendance/mark
+
+GET /attendance/:studentId
+
+POST /attendance/bulk-upload
+
+POST /correction-request
+
+GET /reports/attendance-summary
+
+POST /leave-request
+
+7. UI Flow / Wireframes
+Describe main screens and flows:
+
+Login / Dashboard
+
+Mark Attendance page
+
+Attendance history
+
+Correction request page
+
+Reports / analytics page
+
+Admin controls / user management
+
+8. Sample Code Snippets
+Provide example code for key parts: marking attendance, approving corrections, generating report SQL queries, frontend table components, API controllers
+
+9. Edge Cases & Constraints
+
+Handling holidays / weekends / off days
+
+Late entries / grace period
+
+Multiple subjects / sessions per day
+
+Synchronization in case multiple users mark simultaneously
+
+Data integrity (no duplicate marks)
+
+10. Testing & Deployment Suggestions
+
+Unit tests, integration tests
+
+CI/CD pipeline
+
+Environment setup (dev / staging / production)
+
+Backup & recovery
+
+Please output a structured, detailed plan including architecture diagrams (if possible), database schema, API definitions, UI mockups (described), and essential code samples.
+.
+Create at least 12 tables (models)

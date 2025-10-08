@@ -1,0 +1,270 @@
+{
+    "tool_type": "json-api",
+    "schema_version": "1.0",
+    "base_url": "http://localhost:5656/api",
+    "description": "API Logic Project: Attendance_Management_System",
+    "resources": [
+        {
+            "name": "AttendanceRecord",
+            "path": "/AttendanceRecord",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "Date",
+                "UserId",
+                "SectionId",
+                "Status"
+            ],
+            "filterable": [
+                "Id",
+                "Date",
+                "UserId",
+                "SectionId",
+                "Status"
+            ]
+        },
+        {
+            "name": "Section",
+            "path": "/Section",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "Name",
+                "ClassId"
+            ],
+            "filterable": [
+                "Id",
+                "Name",
+                "ClassId"
+            ]
+        },
+        {
+            "name": "User",
+            "path": "/User",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "Username",
+                "Password",
+                "Email",
+                "UserTypeId"
+            ],
+            "filterable": [
+                "Id",
+                "Username",
+                "Password",
+                "Email",
+                "UserTypeId"
+            ]
+        },
+        {
+            "name": "Class",
+            "path": "/Class",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "Name",
+                "Code"
+            ],
+            "filterable": [
+                "Id",
+                "Name",
+                "Code"
+            ]
+        },
+        {
+            "name": "CorrectionRequest",
+            "path": "/CorrectionRequest",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "AttendanceRecordId",
+                "RequestedStatus",
+                "Justification",
+                "Status"
+            ],
+            "filterable": [
+                "Id",
+                "AttendanceRecordId",
+                "RequestedStatus",
+                "Justification",
+                "Status"
+            ]
+        },
+        {
+            "name": "LeaveRequest",
+            "path": "/LeaveRequest",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "UserId",
+                "StartDate",
+                "EndDate",
+                "Type",
+                "Status"
+            ],
+            "filterable": [
+                "Id",
+                "UserId",
+                "StartDate",
+                "EndDate",
+                "Type",
+                "Status"
+            ]
+        },
+        {
+            "name": "Notification",
+            "path": "/Notification",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "UserId",
+                "Message",
+                "Date",
+                "Status"
+            ],
+            "filterable": [
+                "Id",
+                "UserId",
+                "Message",
+                "Date",
+                "Status"
+            ]
+        },
+        {
+            "name": "Policy",
+            "path": "/Policy",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "Name",
+                "Description"
+            ],
+            "filterable": [
+                "Id",
+                "Name",
+                "Description"
+            ]
+        },
+        {
+            "name": "Report",
+            "path": "/Report",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "Title",
+                "GeneratedDate",
+                "Type",
+                "Content"
+            ],
+            "filterable": [
+                "Id",
+                "Title",
+                "GeneratedDate",
+                "Type",
+                "Content"
+            ]
+        },
+        {
+            "name": "Role",
+            "path": "/Role",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "Name"
+            ],
+            "filterable": [
+                "Id",
+                "Name"
+            ]
+        },
+        {
+            "name": "UserType",
+            "path": "/UserType",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "Name"
+            ],
+            "filterable": [
+                "Id",
+                "Name"
+            ]
+        },
+        {
+            "name": "UserRole",
+            "path": "/UserRole",
+            "methods": [
+                "GET",
+                "PATCH",
+                "POST",
+                "DELETE"
+            ],
+            "fields": [
+                "Id",
+                "UserId",
+                "RoleId"
+            ],
+            "filterable": [
+                "Id",
+                "UserId",
+                "RoleId"
+            ]
+        }
+    ]
+}
